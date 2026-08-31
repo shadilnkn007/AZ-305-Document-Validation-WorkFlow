@@ -1,8 +1,4 @@
-Absolutely. Below is the **clean, end-to-end version based on the setup that actually worked during our session**, including the portal differences we encountered.
-
-I would keep this as your **master trainer reference**, and you can later remove the trainer notes before handing it to students.
-
-# AZ-305 Module 2 – Document Validation Workflow
+AZ-305 Module 2 – Document Validation Workflow
 
 ## Complete Hands-On Deployment Guide
 
