@@ -138,3 +138,59 @@ large-scale parallel/batch processing.
 
 Azure VM, App Service and ACI are also not repeated here because they
 were already covered in the AZ-104 practical exercises.
+
+
+#Detailed Final Architecture
+
+                ┌──────────────────────┐
+                │   Azure Blob Storage │
+                │                      │
+                │ incoming-documents   │
+                └──────────┬───────────┘
+                           │
+                    New blob detected
+                           │
+                           ▼
+                ┌──────────────────────┐
+                │     Logic App        │
+                │                      │
+                │ Blob Trigger         │
+                └──────────┬───────────┘
+                           │
+                      HTTP POST
+                           │
+                           ▼
+                ┌──────────────────────┐
+                │   Azure Function     │
+                │   ValidateDocument   │
+                │                      │
+                │ Validate:            │
+                │ • File name          │
+                │ • Extension          │
+                │ • Size               │
+                │ • Manual review      │
+                └──────────┬───────────┘
+                           │
+                           ▼
+                    Validation status
+                           │
+                ┌──────────┴───────────┐
+                │                      │
+              VALID                 NOT VALID
+                │                      │
+                ▼                      ▼
+            Continue          MANUAL_REVIEW?
+                                      │
+                              ┌───────┴───────┐
+                              │               │
+                             YES              NO
+                              │               │
+                              ▼               ▼
+                       Approval Email      REJECTED
+                              │
+                       ┌──────┴──────┐
+                       │             │
+                    Approve         Reject
+                       │             │
+                       ▼             ▼
+                   APPROVED       REJECTED
