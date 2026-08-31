@@ -1,0 +1,25 @@
+{
+  "valid": {
+    "customerId": "CUST-1001",
+    "documentName": "passport.pdf",
+    "documentSize": 524288
+  },
+
+  "manualReview": {
+    "customerId": "CUST-1001",
+    "documentName": "passport-review.pdf",
+    "documentSize": 524288
+  },
+
+  "unsupportedType": {
+    "customerId": "CUST-1001",
+    "documentName": "passport.exe",
+    "documentSize": 524288
+  },
+
+  "tooLarge": {
+    "customerId": "CUST-1001",
+    "documentName": "passport.pdf",
+    "documentSize": 11534336
+  }
+}
